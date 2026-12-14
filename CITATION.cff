@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "A Counterexample to the Secant-Transfer Propositions of Casarotti and Postinghel"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Casarotti and Postinghel (Proc. London Math. Soc. 2024; arXiv:2301.05276) deduce the secant non-defectivity of the variety of k-th powers of degree-d forms from the expected dimension of a linear system of degree-k hypersurfaces that contain the Veronese variety and are double at general points. The bridge is their Proposition 2.16, which is derived from a general projection statement, Proposition 2.15. We show that both propositions are false as stated. Take ternary quadrics, cubes and five points, (n, d, k, h) = (2, 2, 3, 5). The 5-secant variety of the variety of cubes of ternary quadrics fills P^27, as expected. But for every five points of P^5, the linear system of cubics that contain the Veronese surface and are singular at the points has expected dimension 0 and still contains the reducible cubic L·Q, where L is a hyperplane through the points and Q is a quadric through the Veronese surface and the points. We also identify the step that fails in the published proof: a rank–nullity argument that misidentifies the image of a projection. The direction of Proposition 2.16 used for the main theorem is not refuted, but its only published proof is this step."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25203967"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25203967"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "secant varieties"
+  - "powers of forms"
+  - "Waring decompositions"
+  - "Terracini lemma"
+  - "linear systems with double points"
+  - "Veronese variety"
+references:
+  - type: article
+    title: "Waring identifiability for powers of forms via degenerations"
+    authors:
+      - given-names: "Alex"
+        family-names: "Casarotti"
+      - given-names: "Elisa"
+        family-names: "Postinghel"
+    year: 2023
+    identifiers:
+      - type: other
+        value: "arXiv:2301.05276"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2301.05276"

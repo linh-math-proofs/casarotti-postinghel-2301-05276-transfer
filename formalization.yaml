@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Counterexample to the Secant-Transfer Propositions of Casarotti and Postinghel"
+  description: "Casarotti and Postinghel (Proc. London Math. Soc. 2024; arXiv:2301.05276) deduce the secant non-defectivity of the variety of k-th powers of degree-d forms from the expected dimension of a linear system of degree-k hypersurfaces that contain the Veronese variety and are double at general points. The bridge is their Proposition 2.16, which is derived from a general projection statement, Proposition 2.15. We show that both propositions are false as stated. Take ternary quadrics, cubes and five points, (n, d, k, h) = (2, 2, 3, 5). The 5-secant variety of the variety of cubes of ternary quadrics fills P^27, as expected. But for every five points of P^5, the linear system of cubics that contain the Veronese surface and are singular at the points has expected dimension 0 and still contains the reducible cubic L·Q, where L is a hyperplane through the points and Q is a quadric through the Veronese surface and the points. We also identify the step that fails in the published proof: a rank–nullity argument that misidentifies the image of a projection. The direction of Proposition 2.16 used for the main theorem is not refuted, but its only published proof is this step."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.AG", "math.AC"]
+  msc2020: ["14N07", "14N05", "14C20", "15A69"]
+
+sources:
+  - title: "A Counterexample to the Secant-Transfer Propositions of Casarotti and Postinghel"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Waring identifiability for powers of forms via degenerations"
+    authors:
+      - "Alex Casarotti"
+      - "Elisa Postinghel"
+    id: "arxiv:2301.05276"
+    type: "paper"
+    location: "https://arxiv.org/abs/2301.05276"
+    relationship: "background"
+    note: "Disproves Proposition 2.15 (label E,F) and Proposition 2.16 (label identifiability tool proposition) of arXiv:2301.05276 (Proc. Lond. Math. Soc. (3) 128 (2024), e12579) at (n, d, k, h) = (2, 2, 3, 5), and locates the invalid rank–nullity step in the proof of Proposition 2.15. Theorem 1.1 of the paper (via Corollary 5.3) relies on the direction of Proposition 2.16 that is not refuted here; the counterexample lies outside the range of Theorem 1.1, whose truth is not decided."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "In explicit coordinates on symmetric 3×3 complex matrices (P^5 = P(C[x0,x1,x2]_2)), proves the conjunction: dim C[u0..u5]_3 = 56; dim C[x0,x1,x2]_6 = 28; dim I(V_{2,2})_3 = 28; for EVERY 5-tuple p of points of C^6, the space of cubics vanishing on the Veronese surface and singular at the p_i has dimension at least 1; there is an explicit 5-tuple of invertible symmetric matrices at which the space of cubics singular at the p_i has dimension exactly 26 and the Terracini span of Q_{p_i}^2·R_2 equals all of R_6; every linear combination of 5 matrices vec(A)·vec(adj A)^T has determinant 0; and some linear combination of such matrices has nonzero determinant. Checked with only the standard axioms propext, Quot.sound, Classical.choice."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Exact integer rank and determinant computations were cross-checked by an independent Python script using only exact arithmetic. The Lean development was checked with lake build and Comparator in paranoid mode against a fixed challenge statement."
+
+fidelity:
+  divergences: "Propositions 2.15 and 2.16 of the source paper are not themselves formalized; the Lean theorem states the concrete linear-algebra facts that refute them. Passing from the explicit witness to general points (upper semicontinuity, dominance of the secant map), Terracini's lemma, generic finiteness of the projections, and the identification of the projected linear system with L_5(V_{2,2}, 2^5) (Lemma 2.12 of the source paper) are proved in prose. Dimensions are vector-space dimensions of sections (the source paper's projective expected dimension -1 corresponds to 0). The exact value dim L_5(V_{2,2}, 2^5) = 1 at general points is checked only by an exact-integer companion script."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "CasarottiPostinghel"
+  statements:
+    - source: "A Counterexample to the Secant-Transfer Propositions of Casarotti and Postinghel"
+      lean: "CasarottiPostinghel.counterexample_transfer_propositions"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
