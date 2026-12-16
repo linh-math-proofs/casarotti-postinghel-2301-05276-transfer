@@ -1,9 +1,17 @@
 # A Counterexample to the Secant-Transfer Propositions of Casarotti and Postinghel
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25203967](https://doi.org/10.5281/zenodo.25203967)  
 **Source Problem:** [arXiv:2301.05276](https://arxiv.org/abs/2301.05276)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/casarotti-postinghel-2301-05276-transfer/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25203967)
 
 Casarotti and Postinghel (Proc. London Math. Soc. 2024; arXiv:2301.05276) deduce the secant non-defectivity of the variety of k-th powers of degree-d forms from the expected dimension of a linear system of degree-k hypersurfaces that contain the Veronese variety and are double at general points. The bridge is their Proposition 2.16, which is derived from a general projection statement, Proposition 2.15. We show that both propositions are false as stated. Take ternary quadrics, cubes and five points, (n, d, k, h) = (2, 2, 3, 5). The 5-secant variety of the variety of cubes of ternary quadrics fills P^27, as expected. But for every five points of P^5, the linear system of cubics that contain the Veronese surface and are singular at the points has expected dimension 0 and still contains the reducible cubic L·Q, where L is a hyperplane through the points and Q is a quadric through the Veronese surface and the points. We also identify the step that fails in the published proof: a rank–nullity argument that misidentifies the image of a projection. The direction of Proposition 2.16 used for the main theorem is not refuted, but its only published proof is this step.
 
@@ -51,6 +59,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=4 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `076578bd7f24fa9a…`, `Defs.lean` `8dbcc5ea3c37681f…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 
 ## How to verify
 
